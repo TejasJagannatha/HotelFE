@@ -10,12 +10,14 @@ import { ChefOrdersComponent } from './chef-orders';
 export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'order', component: CheckoutComponent },
+
   { path: 'admin', component: AdminComponent },
-  { path: 'admin/bill', component: AdminBillComponent },
-  { path: 'admin/orders/:order_id', component: AdminOrdersComponent },
-  { path: 'admin/orders/:order_id', component: AdminOrdersComponent },
   { path: 'admin/orders', component: AdminOrdersComponent },
+  { path: 'admin/orders/:order_id', component: AdminOrdersComponent },
+  { path: 'admin/bill', component: AdminBillComponent },
+
   { path: 'chef', component: ChefComponent, pathMatch: 'full' },
   { path: 'chef/orders', component: ChefOrdersComponent },
+
   { path: '**', redirectTo: '' }
 ];

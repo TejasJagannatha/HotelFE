@@ -19,7 +19,7 @@ export class AdminComponent {
   private readonly http = inject(HttpClient);
 
   login() {
-    this.http.post<{ token: string }>('/api/admin', {
+    this.http.post<{ token: string }>('https://hotel-68er.vercel.app/admin', {
       username: this.username,
       password: this.password,
     }).subscribe({

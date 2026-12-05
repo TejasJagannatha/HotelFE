@@ -23,7 +23,7 @@ type MenuResponse =
 @Component({
   selector: 'app-home',
   styleUrl: './app.scss',
-  templateUrl: './app.html',
+  templateUrl: './home.html',
 })
 export class HomeComponent implements OnInit {
   private readonly http = inject(HttpClient);

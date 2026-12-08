@@ -1,7 +1,10 @@
+
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { ORDER_API_URL } from './menu-api.config';
 import { map, Observable } from 'rxjs';
+
+const API_BASE_URL = 'https://hotel-68er.vercel.app';
 
 export interface OrderedItem {
   Dish: string;
@@ -52,6 +55,7 @@ interface ApiConfirmedOrder {
 @Injectable({ providedIn: 'root' })
 export class OrderService {
   private readonly http = inject(HttpClient);
+
   readonly pendingOrder = signal<PendingOrder | null>(null);
 
   setOrder(order: PendingOrder) {
@@ -64,6 +68,7 @@ export class OrderService {
 
   submitOrder(token: string): Observable<unknown> {
     const order = this.pendingOrder();
+
     if (!order) {
       throw new Error('There is no order to submit.');
     }
@@ -74,6 +79,7 @@ export class OrderService {
         qty: quantity,
       })),
     };
+
     const params = new HttpParams().set('token', token);
 
     return this.http.post<unknown>(ORDER_API_URL, request, { params });
@@ -83,7 +89,7 @@ export class OrderService {
     const params = new HttpParams().set('token', token);
 
     return this.http
-      .get<ApiConfirmedOrder[]>('/api/admin/orders', { params })
+      .get<ApiConfirmedOrder[]>(`${API_BASE_URL}/admin/orders`, { params })
       .pipe(map((orders) => this.mapOrders(orders)));
   }
 
@@ -91,7 +97,7 @@ export class OrderService {
     const params = new HttpParams().set('token', token);
 
     return this.http
-      .get<ApiConfirmedOrder[]>('/api/chef/orders', { params })
+      .get<ApiConfirmedOrder[]>(`${API_BASE_URL}/chef/orders`, { params })
       .pipe(map((orders) => this.mapOrders(orders)));
   }
 
@@ -99,7 +105,7 @@ export class OrderService {
     const params = new HttpParams().set('token', token);
 
     return this.http.post<GeneratedBill>(
-      '/api/admin/bill',
+      `${API_BASE_URL}/admin/bill`,
       { table_name: tableName },
       { params },
     );
@@ -127,7 +133,11 @@ export class OrderService {
       .set('order_id', orderId)
       .set('token', token);
 
-    return this.http.post<unknown>('/api/admin/approve', {}, { params });
+    return this.http.post<unknown>(
+      `${API_BASE_URL}/admin/approve`,
+      {},
+      { params },
+    );
   }
 
   dispatchOrder(orderId: string, token: string): Observable<unknown> {
@@ -135,7 +145,11 @@ export class OrderService {
       .set('order_id', orderId)
       .set('token', token);
 
-    return this.http.post<unknown>('/api/chef/dispatch', {}, { params });
+    return this.http.post<unknown>(
+      `${API_BASE_URL}/chef/dispatch`,
+      {},
+      { params },
+    );
   }
 
   updateOrder(
@@ -147,7 +161,7 @@ export class OrderService {
     const params = new HttpParams().set('token', token);
 
     return this.http.patch<unknown>(
-      `/api/admin/orders/${encodeURIComponent(orderId)}`,
+      `${API_BASE_URL}/admin/orders/${encodeURIComponent(orderId)}`,
       { dish, qty },
       { params },
     );

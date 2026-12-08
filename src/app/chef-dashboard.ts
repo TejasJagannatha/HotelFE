@@ -1,3 +1,4 @@
+
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -24,24 +25,28 @@ export class ChefComponent {
     this.isLoggingIn.set(true);
 
     this.http
-      .post<{ token: string }>('/api/chef', {
-        username: this.username,
-        password: this.password,
-      })
+      .post<{ token: string }>(
+        'https://hotel-68er.vercel.app/chef',
+        {
+          username: this.username,
+          password: this.password,
+        },
+      )
       .subscribe({
-      next: (response) => {
-        sessionStorage.setItem('chefToken', response.token);
-        this.password = '';
-        this.isLoggingIn.set(false);
-        void this.router.navigateByUrl('/chef/orders');
-      },
-      error: (error: HttpErrorResponse) => {
-        this.error =
-          error.status === 401
-            ? 'Invalid username or password.'
-            : 'Unable to sign in. Please try again.';
-        this.isLoggingIn.set(false);
-      },
-    });
+        next: (response) => {
+          sessionStorage.setItem('chefToken', response.token);
+          this.password = '';
+          this.isLoggingIn.set(false);
+          void this.router.navigateByUrl('/chef/orders');
+        },
+        error: (error: HttpErrorResponse) => {
+          this.error =
+            error.status === 401
+              ? 'Invalid username or password.'
+              : 'Unable to sign in. Please try again.';
+
+          this.isLoggingIn.set(false);
+        },
+      });
   }
 }

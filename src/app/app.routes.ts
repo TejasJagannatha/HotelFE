@@ -8,7 +8,7 @@ import { ChefComponent } from './chef-dashboard';
 import { ChefOrdersComponent } from './chef-orders';
 
 export const routes: Routes = [
-  { path: '', component: HomeComponent },
+  { path: '', component: HomeComponent, pathMatch: 'full' },
   { path: 'order', component: CheckoutComponent },
 
   { path: 'admin', component: AdminComponent },
